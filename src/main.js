@@ -1,51 +1,24 @@
 import Phaser from 'phaser';
+import { TestLevelScene } from './TestLevelScene.js';
+import { loadSavedTuning } from './tuningPanel.js';
+import './style.css';
 
-class HelloScene extends Phaser.Scene {
-  constructor() {
-    super('hello');
-  }
-
-  create() {
-    const { width, height } = this.scale;
-
-    this.add
-      .text(width / 2, height / 2 - 20, 'Hello World!', {
-        fontFamily: 'sans-serif',
-        fontSize: '48px',
-        color: '#ffffff',
-      })
-      .setOrigin(0.5);
-
-    this.add
-      .text(width / 2, height / 2 + 30, `Phaser ${Phaser.VERSION}`, {
-        fontFamily: 'sans-serif',
-        fontSize: '20px',
-        color: '#9be7ff',
-      })
-      .setOrigin(0.5);
-
-    // Um quadrado quicando, só para provar que o loop do jogo está rodando
-    const box = this.add.rectangle(width / 2, 80, 32, 32, 0xffb347);
-    this.tweens.add({
-      targets: box,
-      y: 140,
-      duration: 500,
-      ease: 'Sine.inOut',
-      yoyo: true,
-      repeat: -1,
-    });
-  }
-}
+loadSavedTuning();
 
 new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: 800,
   height: 450,
-  backgroundColor: '#1d2b53',
+  backgroundColor: '#a8dcff',
+  pixelArt: true,
+  physics: {
+    default: 'arcade',
+    arcade: { gravity: { x: 0, y: 0 }, debug: false },
+  },
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [HelloScene],
+  scene: [TestLevelScene],
 });
