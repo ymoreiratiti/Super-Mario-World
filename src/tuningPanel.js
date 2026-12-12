@@ -38,7 +38,7 @@ export function createTuningPanel() {
     input.addEventListener('input', () => {
       TUNING[key] = Number(input.value);
       out.textContent = input.value;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(TUNING));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(TUNING)); } catch { /* ignora */ }
     });
     // Não deixar as setas/espaço mexerem no slider enquanto se joga
     input.addEventListener('keydown', (e) => e.preventDefault());
@@ -58,12 +58,12 @@ export function createTuningPanel() {
   panel.addEventListener('click', (e) => {
     const act = e.target.dataset?.act;
     if (act === 'copy') {
-      navigator.clipboard?.writeText(JSON.stringify(TUNING, null, 2));
+      navigator.clipboard?.writeText(JSON.stringify(TUNING, null, 2)).catch(() => {});
       e.target.textContent = 'Copiado!';
       setTimeout(() => (e.target.textContent = 'Copiar JSON'), 1200);
     } else if (act === 'reset') {
       Object.assign(TUNING, DEFAULT_TUNING);
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignora */ }
       sync();
     }
     e.target.blur?.();
